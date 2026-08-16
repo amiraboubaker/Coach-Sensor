@@ -94,3 +94,4 @@ Sensor/
 - **Slow / laggy stream** — Increase `EMOTION_EVERY_N` in `detector.py` (e.g. 8 or 10).
 - **No emotion labels** — Lower the Min confidence slider or move closer to the camera.
 # Coach-Sensor
+# Coach-Sensor
