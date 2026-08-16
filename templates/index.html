@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coach Sensor — Motion &amp; Emotion</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="header-left">
+      <span class="logo">⬡</span>
+      <h1>Coach Sensor</h1>
+    </div>
+    <div class="header-right">
+      <span id="badge" class="badge">● OFFLINE</span>
+      <button id="btn-start" class="btn primary">▶ Start</button>
+      <button id="btn-stop"  class="btn danger" disabled>■ Stop</button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ══ LEFT COLUMN: video + canvas overlay ══ -->
+    <section class="video-col">
+
+      <div class="video-wrap" id="video-wrap">
+        <img id="stream" src="" alt="" />
+        <!-- Canvas sits on top of the video for animated motion dots -->
+        <canvas id="overlay-canvas"></canvas>
+        <div id="overlay-msg">Press <strong>Start</strong> to begin</div>
+      </div>
+
+      <!-- Sliders -->
+      <div class="card sliders">
+        <label class="slider-row">
+          <span>Emotion confidence</span>
+          <input type="range" id="threshold" min="10" max="95" value="40" step="5" />
+          <span class="sval" id="threshold-val">40%</span>
+        </label>
+        <label class="slider-row">
+          <span>Motion sensitivity</span>
+          <input type="range" id="motion-area" min="200" max="10000" value="1500" step="100" />
+          <span class="sval" id="motion-area-val">1500 px²</span>
+        </label>
+      </div>
+
+    </section>
+
+    <!-- ══ MIDDLE COLUMN: coach panel ══ -->
+    <section class="coach-col">
+
+      <!-- Tension arc gauge -->
+      <div class="card gauge-card">
+        <div class="gauge-title">Tension Score</div>
+        <div class="gauge-wrap">
+          <canvas id="gauge-canvas" width="200" height="120"></canvas>
+          <div class="gauge-center">
+            <span id="tension-num">0</span>
+            <span class="gauge-unit">/100</span>
+          </div>
+        </div>
+        <div id="coach-verdict" class="coach-verdict">Calm</div>
+        <div id="coach-tip" class="coach-tip">Waiting for data…</div>
+      </div>
+
+      <!-- Live motion meter -->
+      <div class="card meter-card">
+        <div class="meter-label">Motion level</div>
+        <div class="meter-track">
+          <div id="motion-meter" class="meter-fill"></div>
+        </div>
+        <span id="motion-pct" class="meter-pct">0.0%</span>
+      </div>
+
+      <!-- Emotion bar chart -->
+      <div class="card summary-card">
+        <div class="card-title">Session emotions</div>
+        <div id="chart"></div>
+      </div>
+
+    </section>
+
+    <!-- ══ RIGHT COLUMN: log ══ -->
+    <aside class="log-col">
+      <div class="card log-card">
+        <div class="log-header">
+          <span>Detection Log</span>
+          <button id="btn-clear" class="btn-clear">Clear</button>
+        </div>
+        <ul id="log-list"></ul>
+      </div>
+    </aside>
+
+  </main>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
